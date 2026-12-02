@@ -1,0 +1,138 @@
+<%- include('partials/header') %>
+
+<div class="max-w-4xl mx-auto mt-6 md:mt-10">
+    <div class="grid md:grid-cols-12 bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+        <!-- Panel Kiri: Informasi Layanan & Komitmen Privasi -->
+        <div class="md:col-span-6 bg-blue-700 text-white p-8 flex flex-col justify-between">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                    Layanan Dukungan Sekolah
+                </span>
+
+                <h1 class="text-xl md:text-xl font-bold mt-4 leading-snug">
+                    Ruang Peduli &amp; Pendataan Kondisi Siswa
+                </h1>
+
+                <p class="text-purple-300 text-sm mt-3 leading-relaxed">
+                    Wadah aman bagi siswa untuk menyampaikan kondisi tempat tinggal, keluarga, maupun kendala yang sedang dihadapi agar memperoleh pendampingan yang tepat.
+                </p>
+
+                <div class="mt-6 space-y-3 text-sm">
+                    <div class="flex items-start gap-3 bg-white/10 rounded-xl p-3">
+                        <span class="text-emerald-300 font-bold mt-0.5">&#10003;</span>
+                        <div>
+                            <p class="font-semibold text-white">Kerahasiaan Terjaga</p>
+                            <p class="text-xs text-teal-100/90 mt-0.5">Data hanya diakses oleh pihak berwenang dan setiap aktivitas tercatat dalam audit log.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 bg-white/10 rounded-xl p-3">
+                        <span class="text-emerald-300 font-bold mt-0.5">&#10003;</span>
+                        <div>
+                            <p class="font-semibold text-white">Nyaman &amp; Tanpa Tekanan</p>
+                            <p class="text-xs text-teal-100/90 mt-0.5">Tersedia pilihan <em>"Tidak ingin menjawab"</em> pada pertanyaan sensitif serta kolom kendala yang opsional.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 bg-white/10 rounded-xl p-3">
+                        <span class="text-emerald-300 font-bold mt-0.5">&#10003;</span>
+                        <div>
+                            <p class="font-semibold text-white">Tindak Lanjut Terpantau</p>
+                            <p class="text-xs text-teal-100/90 mt-0.5">Siswa dapat memantau status dukungan dan pesan balasan dari pendamping secara langsung.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-purple-200/100">
+                <span>Akses khusus Siswa &amp; Petugas</span>
+                <span>Sesi terenkripsi</span>
+            </div>
+        </div>
+
+        <!-- Panel Kanan: Form Login -->
+        <div class="md:col-span-6 p-8 md:p-10 flex flex-col justify-center">
+            <div class="mb-6">
+                <p class="text-2xl font-bold uppercase tracking-wider text-blue-800">Autentikasi Akun</p>
+                <h2 class="text-xl font-semibold text-slate-800 mt-1">Masuk ke Akun Anda</h2>
+                <p class="text-sm text-slate-500 mt-1">Gunakan username dan password yang terdaftar di sistem sekolah.</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl mb-5 text-sm flex items-start gap-2.5">
+                    <span class="font-bold leading-5">!</span>
+                    <span><%= error %></span>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 mb-1.5">Username</label>
+                    <input
+                        id="username"
+                        type="text"
+                        name="username"
+                        required
+                        autocomplete="username"
+                        placeholder="Masukkan username Anda"
+                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    >
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="password" class="block text-sm font-medium text-slate-700">Password</label>
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="text-xs font-medium text-blue-700 hover:text-blue-900 focus:outline-none"
+                        >
+                            Tampilkan
+                        </button>
+                    </div>
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Masukkan password Anda"
+                        class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 active:bg-teal-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm shadow-sm transition cursor-pointer mt-2"
+                >
+                    Masuk ke Dashboard
+                </button>
+            </form>
+
+            <div class="mt-6 bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 text-xs text-slate-600 leading-relaxed">
+                <span class="font-semibold text-slate-700">Butuh bantuan akun?</span> Jika lupa password atau belum mendapatkan akun, silakan hubungi wali kelas, guru BK, atau petugas admin sekolah.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.textContent = isPassword ? 'Sembunyikan' : 'Tampilkan';
+        });
+    }
+</script>
+
+<p class="text-center text-sm text-slate-500 mt-4">
+    Belum punya akun siswa?
+    <a href="/register" class="text-teal-600 hover:underline font-semibold">Daftar di sini</a>
+</p>
+
+<%- include('partials/footer') %>

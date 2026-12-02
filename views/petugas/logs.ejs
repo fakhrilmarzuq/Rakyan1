@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-slate-800">Audit Log Aktivitas</h1>
+    <p class="text-sm text-slate-500">Rekam jejak otomatis untuk aktivitas login, melihat, mengubah, dan ekspor data.</p>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+            <tr>
+                <th class="px-6 py-3">Waktu</th>
+                <th class="px-6 py-3">Pengguna</th>
+                <th class="px-6 py-3">Role</th>
+                <th class="px-6 py-3">Aksi</th>
+                <th class="px-6 py-3">ID Pengajuan</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y">
+            <% logs.forEach(log => { %>
+            <tr>
+                <td class="px-6 py-3 text-slate-500"><%= new Date(log.waktu).toLocaleString('id-ID') %></td>
+                <td class="px-6 py-3 font-medium"><%= log.nama %></td>
+                <td class="px-6 py-3 uppercase text-xs"><%= log.role %></td>
+                <td class="px-6 py-3">
+                    <span class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-200 uppercase"><%= log.aksi %></span>
+                </td>
+                <td class="px-6 py-3"><%= log.pengajuan_id || '-' %></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Peduli Siswa - SMKN 8 Malang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-200 text-slate-800 min-h-screen flex flex-col">
+    <% if (typeof user !== 'undefined' && user) { %>
+    <nav class="bg-blue-600 text-white shadow">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div>
+                <span class="font-bold text-lg">Ruang Peduli Siswa</span>
+                <span class="ml-2 text-xs bg-teal-800 px-2 py-1 rounded uppercase"><%= user.role %></span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <span>Halo, <strong><%= user.nama %></strong></span>
+                <% if (user.role === 'petugas') { %>
+                    <a href="/petugas/dashboard" class="hover:underline">Dashboard</a>
+                    <a href="/petugas/logs" class="hover:underline">Audit Log</a>
+                <% } %>
+                <form action="/logout" method="POST" class="inline">
+                    <button type="submit" class="bg-purple-700 hover:bg-purple-900 px-3 py-1 rounded text-white text-xs font-medium">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <% } %>
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
